@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RPG da Evelyn 🇪🇪</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #111, #005000);
+            color: white;
+            text-align: center;
+        }
+
+        .jogo {
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 30px;
+            background: #111;
+            border: 3px solid white;
+            border-radius: 20px;
+            box-shadow: 0 0 30px #00aa00;
+        }
+
+        h1, h2 {
+            color: #00ff66;
+        }
+
+        .status {
+            display: flex;
+            justify-content: space-around;
+            background: #222;
+            padding: 15px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .status div {
+            font-size: 20px;
+        }
+
+        button {
+            background: #008000;
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            margin: 10px;
+            border-radius: 10px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #00aa00;
+        }
+
+        input {
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            font-size: 18px;
+            text-align: center;
+        }
+
+        .escondido {
+            display: none;
+        }
+
+        #cronometro {
+            font-size: 50px;
+            color: #ffcc00;
+            margin: 20px;
+        }
+
+        .brainrot {
+            font-size: 80px;
+            margin: 20px;
+        }
+
+        .vitoria {
+            color: #00ff66;
+            font-size: 30px;
+        }
+
+        .derrota {
+            color: red;
+            font-size: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="jogo">
+
+    <div id="inicio">
+        <h1>🌞 Seja bem-vinda Evelyn ao RPG 🌞</h1>
+
+        <p>🦹‍♂️ Digite o nome do seu personagem:</p>
+
+        <input type="text" id="nome" placeholder="Nome do personagem">
+
+        <br>
+
+        <button onclick="comecar()">COMEÇAR RPG ⚔️</button>
+    </div>
+
+    <div id="jogo" class="escondido">
+
+        <h1>🇪🇪 RPG DA EVELYN 🇪🇪</h1>
+
+        <h2 id="nomePersonagem"></h2>
+
+        <div class="status">
+            <div>
+                💪 Força<br>
+                <span id="forca">5</span>
+            </div>
+
+            <div>
+                🤸 Agilidade<br>
+                <span id="agilidade">10</span>
+            </div>
+
+            <div>
+                🔰 Poder<br>
+                <span id="poder">10</span>
+            </div>
+        </div>
+
+        <div id="pergunta1">
+
+            <h2>⚔️ PERGUNTA 1 ⚔️</h2>
+
+            <p>
+                Sou azul, preto e branco,<br>
+                tenho uma torcida apaixonada,<br>
+                sou chamado de Imortal<br>
+                e minha casa fica em Porto Alegre.<br><br>
+
+                <strong>Quem sou eu?</strong>
+            </p>
+
+            <input type="text" id="resposta1" placeholder="Digite sua resposta">
+
+            <br>
+
+            <button onclick="responder1()">RESPONDER</button>
+        </div>
+
+        <div id="pergunta2" class="escondido">
+
+            <h2>⚡ PERGUNTA 2 ⚡</h2>
+
+            <h3>🔴 RESPONDA COM TODA SINCERIDADE 🔴</h3>
+
+            <p>Prepare-se...</p>
+
+            <div id="cronometro">5</div>
+        </div>
+
+        <div id="pergunta2Real" class="escondido">
+
+            <h2>🔥 PERGUNTA 2 🔥</h2>
+
+            <p>
+                <strong>
+                    VOCÊ JÁ PENSOU EM SER COLORADA? 👀🔴
+                </strong>
+            </p>
+
+            <p>Responda com toda sinceridade!</p>
+
+            <button onclick="responder2('sim')">
+                SIM 🔴
+            </button>
+
+            <button onclick="responder2('nao')">
+                NÃO 🇪🇪
+            </button>
+        </div>
+
+        <div id="batalha" class="escondido">
+
+            <h2>💀 UM BRAINROT APARECEU! 💀</h2>
+
+            <div class="brainrot">👹</div>
+
+            <h2>TRALALERO TRALALA</h2>
+
+            <p>
+                🔰 Poder necessário para derrotá-lo:
+                <strong>20</strong>
+            </p>
+
+            <p>
+                Seu poder:
+                <strong id="poderBatalha"></strong>
+            </p>
+
+            <button onclick="lutar()">⚔️ LUTAR ⚔️</button>
+        </div>
+
+        <div id="resultado" class="escondido">
+
+            <h2 id="tituloResultado"></h2>
+
+            <p id="textoResultado"></p>
+
+            <button onclick="location.reload()">
+                🔄 JOGAR NOVAMENTE
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    let forca = 5;
+    let agilidade = 5;
+    let poder = 10;
+
+    function atualizarStatus() {
+        poder = forca + agilidade;
+
+        document.getElementById("forca").innerText = forca;
+        document.getElementById("agilidade").innerText = agilidade;
+        document.getElementById("poder").innerText = poder;
+    }
+
+    function comecar() {
+        let nome = document.getElementById("nome").value.trim();
+
+        if (nome === "") {
+            alert("Digite o nome do personagem!");
+            return;
+        }
+
+        document.getElementById("inicio").classList.add("escondido");
+        document.getElementById("jogo").classList.remove("escondido");
+
+        document.getElementById("nomePersonagem").innerText = "🦹‍♂️ " + nome;
+
+        atualizarStatus();
+    }
+
+    function responder1() {
+        let resposta = document.getElementById("resposta1").value
+            .toLowerCase()
+            .trim();
+
+        if (resposta === "grêmio" || resposta === "gremio") {
+            alert("✅ CORRETO! Você encontrou o Imortal!");
+            forca += 5;
+        } else {
+            alert("❌ ERRADO! Era o Grêmio!");
+            agilidade += 2;
+        }
+
+        atualizarStatus();
+
+        document.getElementById("pergunta1").classList.add("escondido");
+        document.getElementById("pergunta2").classList.remove("escondido");
+
+        iniciarCronometro();
+    }
+
+    function iniciarCronometro() {
+        let tempo = 5;
+
+        document.getElementById("cronometro").innerText = tempo;
+
+        let intervalo = setInterval(function() {
+            tempo--;
+
+            document.getElementById("cronometro").innerText = tempo;
+
+            if (tempo <= 0) {
+                clearInterval(intervalo);
+
+                document.getElementById("pergunta2").classList.add("escondido");
+                document.getElementById("pergunta2Real").classList.remove("escondido");
+            }
+        }, 1000);
+    }
+
+    function responder2(resposta) {
+        if (resposta === "sim") {
+            alert("🔴 O QUÊ?! Você virou colorada?! 😂");
+            poder += 5;
+        } else {
+            alert("🇪🇪 ISSO! GREMISTA DE VERDADE!");
+            poder += 10;
+        }
+
+        atualizarStatus();
+
+        document.getElementById("pergunta2Real").classList.add("escondido");
+        document.getElementById("batalha").classList.remove("escondido");
+
+        document.getElementById("poderBatalha").innerText = poder;
+    }
+
+    function lutar() {
+        document.getElementById("batalha").classList.add("escondido");
+        document.getElementById("resultado").classList.remove("escondido");
+
+        if (poder >= 20) {
+            document.getElementById("tituloResultado").innerText =
+                "🏆 VITÓRIA! 🏆";
+
+            document.getElementById("tituloResultado").className =
+                "vitoria";
+
+            document.getElementById("textoResultado").innerText =
+                "🔥 Você derrotou o TRALALERO TRALALA! Seu poder foi suficiente!";
+        } else {
+            document.getElementById("tituloResultado").innerText =
+                "💀 DERROTA! 💀";
+
+            document.getElementById("tituloResultado").className =
+                "derrota";
+
+            document.getElementById("textoResultado").innerText =
+                "😭 O TRALALERO TRALALA foi forte demais! Você precisava de 20 de poder.";
+        }
+    }
+</script>
+
+</body>
+</html>
